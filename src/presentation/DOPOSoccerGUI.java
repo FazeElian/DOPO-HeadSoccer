@@ -1114,7 +1114,7 @@ public class DOPOSoccerGUI extends JFrame {
     }
 
     // Key -> {side, action}, like the tutorial:
-    // J1: A left, D right, W jump, S kick, Q power / J2: arrows (left, right, up jump, down kick), right Ctrl power
+    // J1: A left, D right, W jump, S kick, Q power / J2: arrows (left, right, up jump, down kick), right Ctrl or Enter power (Enter for Mac keyboards, which have no right Ctrl)
     private String[] toAction(KeyEvent e) {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_A:     return new String[]{Side.LEFT.getName(), Action.MOVE_LEFT.getName()};
@@ -1126,6 +1126,7 @@ public class DOPOSoccerGUI extends JFrame {
             case KeyEvent.VK_RIGHT: return new String[]{Side.RIGHT.getName(), Action.MOVE_RIGHT.getName()};
             case KeyEvent.VK_UP:    return new String[]{Side.RIGHT.getName(), Action.JUMP.getName()};
             case KeyEvent.VK_DOWN:  return new String[]{Side.RIGHT.getName(), Action.KICK.getName()};
+            case KeyEvent.VK_ENTER: return new String[]{Side.RIGHT.getName(), Action.POWER.getName()};
             case KeyEvent.VK_CONTROL:
                 if (e.getKeyLocation() == KeyEvent.KEY_LOCATION_RIGHT) return new String[]{Side.RIGHT.getName(), Action.POWER.getName()};
         }
